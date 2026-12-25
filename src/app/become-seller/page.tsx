@@ -31,15 +31,15 @@ export default function BecomeSellerPage() {
         auth: true,
       });
       setApplication(res.data || null);
-      if (user.storeName && !form.storeName) {
-        setForm((prev) => ({ ...prev, storeName: user.storeName || "" }));
+      if (user.storeName) {
+        setForm((prev) => ({ ...prev, storeName: prev.storeName || user.storeName || "" }));
       }
     } catch {
       setApplication(null);
     } finally {
       setLoadingApp(false);
     }
-  }, [user, form.storeName]);
+  }, [user]);
 
   useEffect(() => {
     loadApplication();

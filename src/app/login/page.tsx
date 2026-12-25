@@ -25,7 +25,7 @@ function LoginFormContent() {
       toastSuccess("Welcome back!", `Signed in as ${profile.name}`);
 
       const redirect = searchParams.get("redirect");
-      if (redirect && redirect.startsWith("/")) {
+      if (redirect && redirect.startsWith("/") && !redirect.startsWith("//") && !redirect.startsWith("/\\")) {
         router.push(redirect);
         return;
       }

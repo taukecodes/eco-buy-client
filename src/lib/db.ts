@@ -21,6 +21,7 @@ export async function getServerMongoDb(): Promise<{ client: MongoClient; db: Db 
   const dbName = process.env.MONGODB_DB_NAME?.trim() || "eco_buy";
 
   if (!uri) {
+    console.error("[ECO-Buy Auth DB] MONGODB_URI is not configured in eco-buy-client environment.");
     throw new Error("MONGODB_URI is not configured for eco-buy-client.");
   }
 
@@ -37,7 +38,10 @@ export async function getServerMongoDb(): Promise<{ client: MongoClient; db: Db 
         deprecationErrors: true,
       },
       maxPoolSize: 10,
-      serverSelectionTimeoutMS: 5000,
+      minPoolSize: 0,
+      maxIdleTimeMS: 60000,
+      serverSelectionTimeoutMS: 10000,
+      connectTimeoutMS: 10000,
     });
 
     cache.promise = client
@@ -49,6 +53,7 @@ export async function getServerMongoDb(): Promise<{ client: MongoClient; db: Db 
         return { client: connected, db };
       })
       .catch((err) => {
+        console.error("[ECO-Buy Auth DB] MongoDB connection failed:", err.message);
         cache.promise = null;
         throw err;
       });

@@ -14,11 +14,24 @@ export class ApiClientError extends Error {
 
 const TOKEN_STORAGE_KEY = "ecobuy_auth_token";
 
+const PRODUCTION_API_FALLBACK = "https://eco-buy-server.vercel.app";
+
 export const getApiBaseUrl = () => {
-  const raw = process.env.NEXT_PUBLIC_API_URL?.trim() || "http://localhost:5000";
+  const raw = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (!raw) {
+    if (process.env.NODE_ENV === "production") {
+      console.error(
+        `[ECO-Buy API] NEXT_PUBLIC_API_URL is not set in production; falling back to ${PRODUCTION_API_FALLBACK}. Set it in the Vercel Dashboard.`
+      );
+      return `${PRODUCTION_API_FALLBACK}/api`;
+    }
+    return "http://localhost:8000/api";
+  }
   const cleaned = raw.replace(/\/+$/, "");
   return cleaned.endsWith("/api") ? cleaned : `${cleaned}/api`;
 };
+
+export const getExpressBaseUrl = getApiBaseUrl;
 
 export const getStoredBearerToken = (): string | null => {
   if (typeof window === "undefined") return null;
@@ -80,6 +93,7 @@ export async function apiRequest<T>(
   try {
     const response = await fetch(url, {
       ...rest,
+      credentials: "include",
       signal: options.signal || controller.signal,
       headers: {
         ...(rest.body && !(rest.body instanceof FormData)
@@ -98,6 +112,7 @@ export async function apiRequest<T>(
         if (refreshed && refreshed !== token) {
           const retryRes = await fetch(url, {
             ...rest,
+            credentials: "include",
             headers: {
               ...(rest.body && !(rest.body instanceof FormData)
                 ? { "Content-Type": "application/json" }

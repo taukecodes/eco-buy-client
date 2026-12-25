@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -37,6 +37,12 @@ export function Navbar() {
   const [searchQuery, setSearchQuery] = useState("");
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
+
+  const avatarUrl = user?.avatarUrl || user?.avatar || user?.image || "";
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [avatarUrl]);
 
   const dashboardHref =
     user?.role === "admin"
@@ -133,9 +139,18 @@ export function Navbar() {
                 onClick={() => setDropdownOpen((v) => !v)}
                 className="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 transition-colors cursor-pointer"
               >
-                <span className="h-7 w-7 rounded-lg bg-emerald-700 text-white text-xs font-bold flex items-center justify-center uppercase">
-                  {user.name?.slice(0, 2) || "EB"}
-                </span>
+                {avatarUrl && !avatarFailed ? (
+                  <img
+                    src={avatarUrl}
+                    alt={user.name || "Profile avatar"}
+                    onError={() => setAvatarFailed(true)}
+                    className="h-7 w-7 rounded-lg object-cover border border-emerald-100 bg-emerald-50"
+                  />
+                ) : (
+                  <span className="h-7 w-7 rounded-lg bg-emerald-700 text-white text-xs font-bold flex items-center justify-center uppercase">
+                    {user.name?.slice(0, 2) || "EB"}
+                  </span>
+                )}
                 <span className="hidden sm:block text-left">
                   <span className="block text-xs font-semibold text-stone-900 max-w-[100px] truncate">
                     {user.name}
@@ -168,7 +183,7 @@ export function Navbar() {
                       <LayoutDashboard className="h-4 w-4" />
                       Dashboard
                     </Link>
-                    {user.role === "seller" ? (
+                    {user.role === "seller" && user.sellerStatus === "approved" ? (
                       <Link
                         href="/dashboard/seller?tab=listings"
                         onClick={() => setDropdownOpen(false)}

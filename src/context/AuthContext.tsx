@@ -64,7 +64,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           sellerStatus: rawUser.sellerStatus ?? null,
           status: rawUser.status || "active",
           storeName: rawUser.storeName || null,
-          avatar: rawUser.avatar || null,
+          avatar: rawUser.avatar || rawUser.avatarUrl || rawUser.image || null,
           phone: null,
           address: null,
           bio: null,

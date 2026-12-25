@@ -23,6 +23,8 @@ export interface UserProfile {
   status: AccountStatus;
   storeName: string | null;
   avatar: string | null;
+  avatarUrl?: string | null;
+  image?: string | null;
   phone: string | null;
   address: string | null;
   bio: string | null;
