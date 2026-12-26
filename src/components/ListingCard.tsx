@@ -41,7 +41,7 @@ export function ListingCard({
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.28, delay: Math.min(index * 0.05, 0.24) }}
+      transition={{ duration: 0.27, delay: Math.min(index * 0.05, 0.24) }}
       className="group rounded-2xl border border-stone-200/90 bg-white overflow-hidden shadow-xs hover:shadow-lg hover:border-emerald-200 transition-all duration-300 flex flex-col"
     >
       <Link
