@@ -125,7 +125,7 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={() => setIsCartOpen(false)}
-                className="p-2 rounded-xl hover:bg-stone-100 text-stone-600 cursor-pointer"
+                className="p-2.5 rounded-xl hover:bg-stone-100 text-stone-600 cursor-pointer"
                 aria-label="Close cart"
               >
                 <X className="h-5 w-5" />
