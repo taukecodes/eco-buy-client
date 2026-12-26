@@ -118,7 +118,7 @@ export function Navbar() {
               href="/become-seller"
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50/70 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 transition-colors"
             >
-              <Store className="h-3.5 w-3.4" />
+              <Store className="h-3.5 w-3.5" />
               Become a Seller
             </Link>
           ) : null}
