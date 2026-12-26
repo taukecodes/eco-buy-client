@@ -5,7 +5,10 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot, Loader2, MessageCircle, Send, Sparkles, X } from "lucide-react";
 import { getStoredBearerToken } from "@/lib/api";
-import { sanitizeAssistantReply, splitAssistantSegments } from "@/lib/ai/assistant-format";
+import {
+  sanitizeAssistantReply,
+  splitAssistantSegments,
+} from "@/lib/ai/assistant-format";
 
 const STARTER_PROMPTS = [
   "What categories are on ECO-Buy?",
@@ -44,7 +47,7 @@ export function EcoBuyChatbot() {
         </Link>
       ) : (
         <React.Fragment key={i}>{segment.text}</React.Fragment>
-      )
+      ),
     );
 
   useEffect(() => {
@@ -55,9 +58,10 @@ export function EcoBuyChatbot() {
     const cleanText = String(textToSend || "").trim();
     if (!cleanText || sending) return;
 
-    const nextMessages = [...messages, { role: "user", content: cleanText }].slice(
-      -MAX_CLIENT_MESSAGES
-    );
+    const nextMessages = [
+      ...messages,
+      { role: "user", content: cleanText },
+    ].slice(-MAX_CLIENT_MESSAGES);
     setMessages(nextMessages);
     setInput("");
     setSending(true);
@@ -73,7 +77,10 @@ export function EcoBuyChatbot() {
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({
-          messages: nextMessages.map((m) => ({ role: m.role, content: m.content })),
+          messages: nextMessages.map((m) => ({
+            role: m.role,
+            content: m.content,
+          })),
         }),
       });
 
@@ -85,7 +92,8 @@ export function EcoBuyChatbot() {
           ...prev,
           {
             role: "assistant",
-            content: "Please sign in to your ECO-Buy account to chat with the assistant.",
+            content:
+              "Please sign in to your ECO-Buy account to chat with the assistant.",
           },
         ]);
         return;
@@ -105,14 +113,17 @@ export function EcoBuyChatbot() {
       }
 
       setMessages((prev) =>
-        [...prev, { role: "assistant", content: payload.data.reply }].slice(-MAX_CLIENT_MESSAGES)
+        [...prev, { role: "assistant", content: payload.data.reply }].slice(
+          -MAX_CLIENT_MESSAGES,
+        ),
       );
     } catch {
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          content: "Network error while contacting ECO-Buy Assistant. Please try again.",
+          content:
+            "Network error while contacting ECO-Buy Assistant. Please try again.",
         },
       ]);
     } finally {
@@ -131,15 +142,18 @@ export function EcoBuyChatbot() {
             transition={{ duration: 0.2 }}
             className="mb-3 w-[calc(100vw-2.5rem)] sm:w-96 rounded-3xl border border-stone-200 bg-white shadow-2xl overflow-hidden flex flex-col max-h-[540px]"
           >
-            <div className="px-4 py-3.5 bg-emerald-950 text-white flex items-center justify-between">
+            <div className="px-5 py-3.5 bg-emerald-950 text-white flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="h-8 w-8 rounded-xl bg-emerald-400 text-emerald-950 flex items-center justify-center">
                   <Bot className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold leading-tight">ECO-Buy Assistant</p>
+                  <p className="text-sm font-bold leading-tight">
+                    ECO-Buy Assistant
+                  </p>
                   <p className="text-[11px] text-emerald-200/80 flex items-center gap-1">
-                    <Sparkles className="h-3 w-3" /> Grounded in live marketplace data
+                    <Sparkles className="h-3 w-3" /> Grounded in live
+                    marketplace data
                   </p>
                 </div>
               </div>
