@@ -13,8 +13,15 @@ import { alertError, toastError, toastInfo } from "@/lib/swal";
 
 export function CartDrawer() {
   const router = useRouter();
-  const { items, subtotal, isCartOpen, setIsCartOpen, updateQuantity, removeFromCart, clearCart } =
-    useCart();
+  const {
+    items,
+    subtotal,
+    isCartOpen,
+    setIsCartOpen,
+    updateQuantity,
+    removeFromCart,
+    clearCart,
+  } = useCart();
   const { user } = useAuth();
 
   const [checkingOut, setCheckingOut] = useState(false);
@@ -32,7 +39,10 @@ export function CartDrawer() {
     e.preventDefault();
     if (!user) {
       setIsCartOpen(false);
-      toastInfo("Sign in required", "Please sign in to complete your ECO-Buy purchase.");
+      toastInfo(
+        "Sign in required",
+        "Please sign in to complete your ECO-Buy purchase.",
+      );
       router.push("/login?redirect=/listings");
       return;
     }
@@ -66,7 +76,7 @@ export function CartDrawer() {
           method: "POST",
           auth: true,
           body: JSON.stringify({ orderId: orderRes.data.id }),
-        }
+        },
       );
 
       if (!checkoutRes.data?.url) {
@@ -77,7 +87,8 @@ export function CartDrawer() {
       setIsCartOpen(false);
       window.location.href = checkoutRes.data.url;
     } catch (err) {
-      const message = (err as Error)?.message || "Unable to initiate Stripe Checkout.";
+      const message =
+        (err as Error)?.message || "Unable to initiate Stripe Checkout.";
       toastError("Checkout error", message);
       await alertError("Checkout Failed", message);
     } finally {
@@ -88,7 +99,7 @@ export function CartDrawer() {
   return (
     <AnimatePresence>
       {isCartOpen ? (
-        <div className="fixed inset-0 z-50 flex justify-end">
+        <div className="fixed inset-0 z-51 flex justify-end">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -107,7 +118,9 @@ export function CartDrawer() {
             <div className="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <ShoppingBag className="h-5 w-5 text-emerald-700" />
-                <h2 className="text-lg font-bold text-stone-900">Your ECO-Buy Cart</h2>
+                <h2 className="text-lg font-bold text-stone-900">
+                  Your ECO-Buy Cart
+                </h2>
               </div>
               <button
                 type="button"
@@ -125,9 +138,12 @@ export function CartDrawer() {
                   <div className="mx-auto h-14 w-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
                     <ShoppingBag className="h-7 w-7" />
                   </div>
-                  <p className="font-semibold text-stone-900">Your cart is empty</p>
+                  <p className="font-semibold text-stone-900">
+                    Your cart is empty
+                  </p>
                   <p className="text-sm text-stone-500">
-                    Discover curated pre-owned goods from verified community sellers.
+                    Discover curated pre-owned goods from verified community
+                    sellers.
                   </p>
                   <Link
                     href="/listings"
@@ -146,7 +162,10 @@ export function CartDrawer() {
                         className="flex gap-3 p-3 rounded-2xl border border-stone-200 bg-stone-50/50"
                       >
                         <img
-                          src={listing.images?.[0] || "https://placehold.co/120x120?text=Item"}
+                          src={
+                            listing.images?.[0] ||
+                            "https://placehold.co/120x120?text=Item"
+                          }
                           alt={listing.title}
                           className="h-16 w-16 rounded-xl object-cover shrink-0 bg-stone-100"
                         />
@@ -165,16 +184,22 @@ export function CartDrawer() {
                             <div className="inline-flex items-center rounded-lg border border-stone-200 bg-white">
                               <button
                                 type="button"
-                                onClick={() => updateQuantity(listing.id, quantity - 1)}
+                                onClick={() =>
+                                  updateQuantity(listing.id, quantity - 1)
+                                }
                                 className="p-1.5 text-stone-600 hover:text-stone-900 cursor-pointer"
                                 aria-label="Decrease quantity"
                               >
                                 <Minus className="h-3.5 w-3.5" />
                               </button>
-                              <span className="px-2.5 text-xs font-semibold">{quantity}</span>
+                              <span className="px-2.5 text-xs font-semibold">
+                                {quantity}
+                              </span>
                               <button
                                 type="button"
-                                onClick={() => updateQuantity(listing.id, quantity + 1)}
+                                onClick={() =>
+                                  updateQuantity(listing.id, quantity + 1)
+                                }
                                 className="p-1.5 text-stone-600 hover:text-stone-900 cursor-pointer"
                                 aria-label="Increase quantity"
                               >
@@ -195,15 +220,23 @@ export function CartDrawer() {
                     ))}
                   </div>
 
-                  <form id="cart-checkout-form" onSubmit={handleCheckout} className="pt-4 border-t border-stone-200 space-y-3">
-                    <h3 className="text-sm font-bold text-stone-900">Shipping Address</h3>
+                  <form
+                    id="cart-checkout-form"
+                    onSubmit={handleCheckout}
+                    className="pt-4 border-t border-stone-200 space-y-3"
+                  >
+                    <h3 className="text-sm font-bold text-stone-900">
+                      Shipping Address
+                    </h3>
                     <div className="grid grid-cols-2 gap-2.5">
                       <input
                         type="text"
                         required
                         placeholder="Full name"
                         value={address.fullName || user?.name || ""}
-                        onChange={(e) => setAddress({ ...address, fullName: e.target.value })}
+                        onChange={(e) =>
+                          setAddress({ ...address, fullName: e.target.value })
+                        }
                         className="col-span-2 px-3 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
                       />
                       <input
@@ -211,7 +244,9 @@ export function CartDrawer() {
                         required
                         placeholder="Phone number"
                         value={address.phone}
-                        onChange={(e) => setAddress({ ...address, phone: e.target.value })}
+                        onChange={(e) =>
+                          setAddress({ ...address, phone: e.target.value })
+                        }
                         className="col-span-2 px-3 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
                       />
                       <input
@@ -219,7 +254,9 @@ export function CartDrawer() {
                         required
                         placeholder="Street address"
                         value={address.street}
-                        onChange={(e) => setAddress({ ...address, street: e.target.value })}
+                        onChange={(e) =>
+                          setAddress({ ...address, street: e.target.value })
+                        }
                         className="col-span-2 px-3 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
                       />
                       <input
@@ -227,14 +264,18 @@ export function CartDrawer() {
                         required
                         placeholder="City"
                         value={address.city}
-                        onChange={(e) => setAddress({ ...address, city: e.target.value })}
+                        onChange={(e) =>
+                          setAddress({ ...address, city: e.target.value })
+                        }
                         className="px-3 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
                       />
                       <input
                         type="text"
                         placeholder="Postal code"
                         value={address.postalCode}
-                        onChange={(e) => setAddress({ ...address, postalCode: e.target.value })}
+                        onChange={(e) =>
+                          setAddress({ ...address, postalCode: e.target.value })
+                        }
                         className="px-3 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
                       />
                     </div>
@@ -246,7 +287,9 @@ export function CartDrawer() {
             {items.length > 0 ? (
               <div className="p-5 border-t border-stone-200 bg-stone-50 space-y-3">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-stone-600">Subtotal (Free Community Shipping)</span>
+                  <span className="text-stone-600">
+                    Subtotal (Free Community Shipping)
+                  </span>
                   <span className="text-lg font-bold text-stone-900">
                     {formatCurrency(subtotal)}
                   </span>
@@ -258,7 +301,9 @@ export function CartDrawer() {
                   className="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
                   <CreditCard className="h-4 w-4" />
-                  {checkingOut ? "Redirecting to Stripe..." : "Proceed to Stripe Checkout"}
+                  {checkingOut
+                    ? "Redirecting to Stripe..."
+                    : "Proceed to Stripe Checkout"}
                 </button>
               </div>
             ) : null}
