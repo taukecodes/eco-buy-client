@@ -48,13 +48,15 @@ export function Navbar() {
     user?.role === "admin"
       ? "/dashboard/admin"
       : user?.role === "seller"
-      ? "/dashboard/seller"
-      : "/dashboard/user";
+        ? "/dashboard/seller"
+        : "/dashboard/user";
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = searchQuery.trim();
-    router.push(trimmed ? `/listings?q=${encodeURIComponent(trimmed)}` : "/listings");
+    router.push(
+      trimmed ? `/listings?q=${encodeURIComponent(trimmed)}` : "/listings",
+    );
     setMobileMenuOpen(false);
   };
 
@@ -74,7 +76,9 @@ export function Navbar() {
           <nav className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => {
               const active =
-                link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+                link.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(link.href);
               return (
                 <Link
                   key={link.href}
@@ -92,7 +96,10 @@ export function Navbar() {
           </nav>
         </div>
 
-        <form onSubmit={handleSearchSubmit} className="hidden md:flex flex-1 max-w-sm">
+        <form
+          onSubmit={handleSearchSubmit}
+          className="hidden md:flex flex-1 max-w-sm"
+        >
           <div className="relative w-full">
             <Search className="h-4 w-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
@@ -111,7 +118,7 @@ export function Navbar() {
               href="/become-seller"
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50/70 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 transition-colors"
             >
-              <Store className="h-3.5 w-3.5" />
+              <Store className="h-3.5 w-3.4" />
               Become a Seller
             </Link>
           ) : null}
@@ -172,8 +179,12 @@ export function Navbar() {
                   />
                   <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-stone-200 bg-white shadow-xl py-2 z-20">
                     <div className="px-4 py-2 border-b border-stone-100">
-                      <p className="text-xs font-semibold text-stone-900 truncate">{user.name}</p>
-                      <p className="text-[11px] text-stone-500 truncate">{user.email}</p>
+                      <p className="text-xs font-semibold text-stone-900 truncate">
+                        {user.name}
+                      </p>
+                      <p className="text-[11px] text-stone-500 truncate">
+                        {user.email}
+                      </p>
                     </div>
                     <Link
                       href={dashboardHref}
@@ -183,7 +194,8 @@ export function Navbar() {
                       <LayoutDashboard className="h-4 w-4" />
                       Dashboard
                     </Link>
-                    {user.role === "seller" && user.sellerStatus === "approved" ? (
+                    {user.role === "seller" &&
+                    user.sellerStatus === "approved" ? (
                       <Link
                         href="/dashboard/seller?tab=listings"
                         onClick={() => setDropdownOpen(false)}
@@ -246,7 +258,11 @@ export function Navbar() {
             className="lg:hidden p-2 rounded-xl border border-stone-200 text-stone-700 cursor-pointer"
             aria-label="Toggle navigation menu"
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
         </div>
       </div>
