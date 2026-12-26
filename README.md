@@ -19,3 +19,4 @@ Copy `.env.example` to `.env.local` and configure public keys (`NEXT_PUBLIC_API_
 - Seller: `seller.demo@ecobuy.example` / `ChangeMeSeller123!`
 - Admin: `admin.demo@ecobuy.example` / `ChangeMeAdmin123!`
   ..
+  ....
